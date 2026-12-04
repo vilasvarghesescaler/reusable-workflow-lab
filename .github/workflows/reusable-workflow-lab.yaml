@@ -1,14 +1,13 @@
-name: Reusable Workflow
-
+name: Dynamic Configuration Demo 2
 on:
-  workflow_dispatch:
-    
+  push:
 jobs:
-  hello:
+  demo-job:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Say Hello
-        run: echo "MY_VERSION=v2.0.0" >> $GITHUB_ENV
-      - name: Print Version
-        run: echo "The version is $MY_VERSION"
+      - name: Generate and Store Dynamic Version
+        run: |
+          DYNAMIC_VERSION="v2.0.${{ github.run_number }}"
+          echo "MY_VERSION=$DYNAMIC_VERSION" >> $GITHUB_ENV
+      - name: Display Deployed Version
+        run: echo "Deployed version is $MY_VERSION"
