@@ -1,13 +1,22 @@
-name: Dynamic Configuration Demo 2
+name: Self Healing Demo
 on:
-  push:
+  workflow_dispatch:
 jobs:
-  demo-job:
+  deployment-job:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate and Store Dynamic Version
+      - name: Deploy New Version (Intentionally Fails)
         run: |
-          DYNAMIC_VERSION="v2.0.${{ github.run_number }}"
-          echo "MY_VERSION=$DYNAMIC_VERSION" >> $GITHUB_ENV
-      - name: Display Deployed Version
-        run: echo "Deployed version is $MY_VERSION"
+          echo "Attempting to deploy new application version..."
+          # Simulate a complex deployment process
+          sleep 5
+          echo "Deployment failed!"
+          exit 1 # Intentionally fail this step
+      - name: Rollback to Previous Version
+        if: failure()
+        run: |
+          echo "Deployment failed, starting automatic rollback..."
+          # In a real scenario, this would be a command to roll back your application
+          # For example, in Kubernetes:
+          # kubectl rollout undo deployment <your-application-name>
+          echo "Rollback successfully completed to previous stable version."
