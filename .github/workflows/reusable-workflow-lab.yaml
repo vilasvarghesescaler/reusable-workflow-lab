@@ -1,16 +1,14 @@
 name: Reusable Workflow
 
 on:
-  workflow_call:
-    inputs:
-      username:
-        required: true
-        type: string
-
+  workflow_dispatch:
+    
 jobs:
   hello:
     runs-on: ubuntu-latest
 
     steps:
       - name: Say Hello
-        run: echo "Hello ${{ inputs.username }}"
+        run: export MY_VERSION=v1.5.0
+      - name: Print Version
+        run: echo "The version is $MY_VERSION"
