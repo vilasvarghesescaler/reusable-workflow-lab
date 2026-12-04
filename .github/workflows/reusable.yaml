@@ -1,6 +1,9 @@
 name: Main Workflow
+
 on:
+  push:
   workflow_dispatch:
+
 jobs:
   call-reusable-workflow:
     uses: ./.github/workflows/reusable.yaml
