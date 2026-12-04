@@ -6,6 +6,6 @@ on:
 
 jobs:
   call-reusable-workflow:
-    uses: ./.github/workflows/reusable.yaml
+    uses: ./.github/workflows/reusable-workflow-lab.yaml
     with:
       username: Akshay
