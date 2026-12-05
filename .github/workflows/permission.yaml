@@ -19,3 +19,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Assign the GitHub token to an environment variable
         run: |
           gh issue create --title "Least Privilege Test Issue" --body "Testing GitHub Actions permissions with least privilege."
+
+      - name: Attempt to Write to Repository
+        run: |
+          echo "This is a new file." > test.txt # Create a file locally in the runner
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add test.txt
+          git commit -m "Add test.txt via workflow"
+          git push # Attempt to push the change to the remote GitHub repository
