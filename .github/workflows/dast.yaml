@@ -1,0 +1,46 @@
+name: DAST Zap Scan
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Allows manual triggering
+
+jobs:
+  zap_scan:
+    name: Zap DAST Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12' # Or any desired version, e.g., '3.x'
+
+      - name: Install Dependencies (Flask)
+        run: |
+          pip install --upgrade pip
+          pip install flask
+
+      - name: Start Flask Application
+        run: |
+          python app.py > flask_log.log 2>&1 & # Run in background, redirect output to log file
+
+      - name: Wait for Application to Start
+        run: |
+          for i in $(seq 1 30); do
+            if curl -s http://localhost:5000/ping?cmd=hostname > /dev/null; then
+              echo "Application is running!"
+              exit 0
+            fi
+            echo "Waiting for application... ($i/30)"
+            sleep 2
+          done
+          echo "Application did not start in time."
+          exit 1
+
+      - name: Run ZAP Full Scan
+        uses: zaproxy/action-full-scan@v0.10.0 # Use the official ZAP Full Scan action
+        with:
+          target: 'http://localhost:5000'
