@@ -1,0 +1,21 @@
+name: Least Privilege Demo
+on:
+  workflow_dispatch: # Allows manual triggering of the workflow
+permissions:
+  contents: read # Workflow can read repository contents
+  issues: write  # Workflow can create and edit GitHub issues
+jobs:
+  demo_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub Repo
+        uses: actions/checkout@v4 # Action to check out the repository code
+      - name: Show Repository Contents
+        run: |
+          echo "Listing repository contents:"
+          ls -l
+      - name: Create Test Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Assign the GitHub token to an environment variable
+        run: |
+          gh issue create --title "Least Privilege Test Issue" --body "Testing GitHub Actions permissions with least privilege."
