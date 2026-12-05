@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - package-ecosystem: "pip" # Monitors Python dependencies managed by pip
+    directory: "/"           # Looks for dependency files (e.g., requirements.txt) in the root directory
+    schedule:
+      interval: "daily"      # Checks for updates daily
